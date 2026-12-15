@@ -2,6 +2,8 @@
 
 Status: implemented
 
+This decision is superseded for DSH 0.3 by [the session-store compatibility note](2026-12-14-support-dsh-0.3-session-store.md).
+
 ## Problem
 
 DSH 0.2.1-rc.1 added a plugin compatibility gate: a profile bundle whose `@deepseek-ai/dsh-*` peer requirements do not match the running harness is skipped whole, and the skip is silent — the settings section, the notifications and the menu-bar helper simply never appear.

@@ -2,7 +2,7 @@
 
 ## Supported scope
 
-- Target: official DSH Desktop 0.2.2-rc.1; community plugin and local macOS helper.
+- Target: official DSH Desktop 0.3.0-rc.2; community plugin and local macOS helper.
 - Node: 22+. DSH itself supplies its Host/client services.
 - Native deployment target: macOS 13+. Build is for the local architecture; this is not a certified universal binary.
 - Host native transport is private same-user files; navigation/settings use existing authenticated Connection Fetch routes.
@@ -10,9 +10,11 @@
 
 ## Current Desktop verification
 
-On Desktop `0.2.2-rc.1` with Cordis `4.1.0`, all 138 existing Node checks passed with the actual bundled runtime packages, including the session/query and format-catalog interfaces. The installed helper matches the plugin version `0.5.0` (Build 31), reports authorized notification permission, and the running Host publishes a ready session-menu snapshot. Notification delivery/clicks and live approval/question interactions were not exercised on this Desktop version; these checks do not establish their end-to-end acceptance.
+On Desktop `0.3.0-rc.2` with Cordis `4.2.0`, all 141 Node checks passed against the exact `0.3.0-rc.2` session, session-data, session-store, session-projection, session-query and format-catalog packages. The SDK regression exercises the new cold-read path: `foldSurface` is absent from `@deepseek-ai/dsh-session` and is loaded from `@deepseek-ai/dsh-session-store`, while the old export remains the preferred path on older hosts.
 
-Development dependencies pin Cordis `4.1.0` and the directly tested session, session-query and format-catalog packages to `0.2.2-rc.1`. The runtime session peer range remains `>=0.2.0-rc.2 <0.3.0-0`; no application code or native helper change is required for this maintenance update.
+After a real Desktop restart, the plugin appeared enabled on the Plugins page, the installed helper matched plugin version `0.5.0` and reported authorized notification permission, and the Host published a ready `session-menu.json` snapshot with five current nodes. Notification delivery/clicks and live approval/question interactions were not exercised on this Desktop version; these checks do not establish their end-to-end acceptance.
+
+Development dependencies pin Cordis `4.2.0` and the directly tested DSH packages to `0.3.0-rc.2`. The runtime gate declares `engines.dsh: >=0.2.0-rc.2 <0.4.0-0`; session and format-catalog peers use the same range, and `dsh-session-store` is an optional peer for hosts that provide the moved surface folder. No native helper change is required for this compatibility update.
 
 ## Evidence levels
 
@@ -64,7 +66,7 @@ The session menu publishes one complete `session-menu.json` snapshot per revisio
 - Cold child navigation uses the official SubagentAddress derived from a fresh private Host snapshot. Unknown/stale lineage produces a visible failure instead of guessing a workspace. No browser fallback is used by menu clicks.
 - These checks establish source/component contracts. Current Desktop reload, visible menu interaction and real notification/session-selection acknowledgement remain separate live acceptance steps. macOS 13/Intel device acceptance is still unverified.
 
-The menu uses the runtime-provided session and format-catalog peer packages to fold the same retained observation; `sessionPersistence.stat` supplies lightweight revision tokens. Cache identity includes the persistence instance and session revision. Unchanged histories do not exceed the SDK’s prepared-cache capacity with repeated full reads, and no second uncancellable surface read is held across disposal. Development/manual source installs use `npm ci --ignore-scripts`; DSH package installs resolve the declared peer packages and run approved lifecycle scripts.
+The menu uses the runtime-provided session and format-catalog peer packages to fold the same retained observation; on DSH 0.3 the surface folder comes from the runtime-provided `dsh-session-store` package through the compatibility fallback. `sessionPersistence.stat` supplies lightweight revision tokens. Cache identity includes the persistence instance and session revision. Unchanged histories do not exceed the SDK’s prepared-cache capacity with repeated full reads, and no second uncancellable surface read is held across disposal. Development/manual source installs use `npm ci --ignore-scripts`; DSH package installs resolve the declared peer packages and run approved lifecycle scripts.
 
 ## v0.5.0 stable release
 
@@ -82,7 +84,7 @@ The fish icon tracks the current concurrent run batch before snapshot writes are
 
 ### Language support
 
-DSH Notify follows the official DSH client locale service; it has no independent language setting. Stable v0.5.0 supports English and Chinese. The current unreleased source extends settings, menus, new notifications, native approvals/questions and context helpers to all eight languages listed in [localization](localization.md); this requires a matching rebuilt helper. Original titles, questions, options, commands, parameters and answers remain literal. Open native input controls, selections and drafts are retained during language changes. Delivered notifications keep their sending language through locale-specific action categories. Unsupported languages fall back to English.
+DSH Notify follows the official DSH client locale service; it has no independent language setting. Stable v0.5.0 supports English and Chinese. Version 0.5.1 extends settings, menus, new notifications, native approvals/questions and context helpers to all eight languages listed in [localization](localization.md); this requires a matching rebuilt helper. Original titles, questions, options, commands, parameters and answers remain literal. Open native input controls, selections and drafts are retained during language changes. Delivered notifications keep their sending language through locale-specific action categories. Unsupported languages fall back to English.
 
 Current-source regressions cover complete catalogs and placeholders, authenticated language validation, regional tags, stale updates, reconnect/retry/coalescing/disposal, settings rendering, literal parameters, synthetic-name provenance, open-window draft identity, narrow native status/footer layout and menu approval widths in all eight languages. Actual offline WebKit tests switch through all eight languages while retaining Markdown content and scroll position. Real Desktop language-switch acceptance, notification delivery/clicks and native-speaker review of the added translations remain separate checks; no live helper replacement is part of these tests.
 

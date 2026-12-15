@@ -4,11 +4,25 @@
 
 ## 环境与版本
 
-- 官方 DeepSeek Harness Desktop，当前验证版本 `0.2.1-rc.1`。
+- 官方 DeepSeek Harness Desktop，当前验证版本 `0.3.0-rc.2`。
 - 最低运行和编译目标为 macOS 13；SDK 13 使用计时器动画，SDK 14+ 构建保留新系统屏幕刷新接口。真实本机验证是 Apple Silicon，旧系统与 Intel 仍需设备验收。
 - Desktop 插件管理器及 Desktop 自带 CLI 使用其内置 Node.js/pnpm；手动源码安装或开发需要独立 Node.js 22+。构建助手需要 Apple Command Line Tools，无须完整 Xcode 或付费证书。
 - 本仓库提供源码，不提供已公证的通用 `.app`。本机构建使用当前机器架构。
-- 稳定 `v0.5.0` 支持自动安装；安装 `main` 时应记录提交 SHA，并使插件和助手来自同一提交。版本见 [Releases](https://github.com/realDGD/dsh-macos-notify/releases)。
+- 稳定 `v0.5.1` 支持自动安装；安装 `main` 时应记录提交 SHA，并使插件和助手来自同一提交。版本见 [Releases](https://github.com/realDGD/dsh-macos-notify/releases)。
+
+## 通过 Homebrew 安装
+
+准备 Node.js 22+、Apple Command Line Tools 和 Desktop 自带的 `dsh` 命令。先启动 Desktop 一次以初始化配置，保存任务后按 ⌘Q 完全退出。Homebrew 从版本标签安装源码，以下命令在本机构建助手并将 Desktop 连接到 Homebrew 的稳定路径。
+
+```sh
+brew tap realdgd/dsh-macos-notify https://github.com/realDGD/dsh-macos-notify.git
+brew install realdgd/dsh-macos-notify/dsh-macos-notify
+plugin_dir="$(brew --prefix dsh-macos-notify)/libexec"
+node "$plugin_dir/scripts/install.mjs" --automatic --defer-start
+dsh plugin --profile desktop add "dsh-macos-notify@link:$plugin_dir"
+```
+
+确认插件已启用，再重启 Desktop。升级时运行 `brew upgrade dsh-macos-notify`，重跑助手安装命令并重启 Desktop。卸载时先按下文移除插件和助手，再运行 `brew uninstall dsh-macos-notify`。
 
 ## 插件安装时自动构建助手
 

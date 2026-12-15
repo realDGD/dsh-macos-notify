@@ -9,7 +9,7 @@ kind: "package-reference"
 
 Ergänzt **DeepSeek Harness Desktop** um native macOS-Mitteilungen, Genehmigungen, Frageformulare und eine Sitzungsübersicht in der Menüleiste. Bearbeiten Sie eine Anfrage direkt aus der Mitteilung oder wechseln Sie zum zugehörigen Arbeitsbereich und zur richtigen Sitzung.
 
-Das Projekt besteht aus einem DSH-Plugin und dem Hintergrundhelfer **DSH Notify.app**. Der Helfer startet und endet mit Desktop. Browser, DSH Bridge und zusätzliche Modelldienste sind nicht erforderlich. Dies ist ein Community-Plugin; die aktuelle stabile Version ist **v0.5.0**. Siehe [Versionen und Downloads](https://github.com/realDGD/dsh-macos-notify/releases/tag/v0.5.0).
+Das Projekt besteht aus einem DSH-Plugin und dem Hintergrundhelfer **DSH Notify.app**. Der Helfer startet und endet mit Desktop. Browser, DSH Bridge und zusätzliche Modelldienste sind nicht erforderlich. Dies ist ein Community-Plugin; die aktuelle stabile Version ist **v0.5.1**. Siehe [Versionen und Downloads](https://github.com/realDGD/dsh-macos-notify/releases/tag/v0.5.1).
 
 ## Funktionen
 
@@ -22,7 +22,7 @@ Das Projekt besteht aus einem DSH-Plugin und dem Hintergrundhelfer **DSH Notify.
 | Kontext und Code | Rendert Markdown-Tabellen, Formeln und Code lokal, mit Shell-/JSON-Hervorhebung und Zeilenumbruch für Befehle und Argumente. |
 | Sprachen | Folgt DSH in vereinfachtem Chinesisch, Englisch, Japanisch, Spanisch, Französisch, Deutsch, Russisch und Portugiesisch. Namen, Fragen, Optionen, Antworten und Befehle bleiben im Original. |
 
-Die sechs ergänzten Sprachen sind im aktuellen Quellcode enthalten und noch nicht als stabile Version veröffentlicht. Bauen Sie den nativen Helfer aus derselben Revision neu, um sie zu verwenden. Siehe [Terminologie und Pflege](docs/localization.md).
+Bauen Sie den nativen Helfer aus derselben Revision neu, um sie zu verwenden. Siehe [Terminologie und Pflege](docs/localization.md).
 
 DSH entscheidet, ob eine Anfrage noch gültig ist. Die zuerst akzeptierte Antwort gilt; beantwortete, abgebrochene oder abgelaufene Anfragen werden zurückgezogen. Alte Schaltflächen führen keine Aktion doppelt aus. Das Schließen eines Fragenfensters oder eine kurze Trennung erhält Entwürfe. **Antworten löschen** entfernt Auswahl und Text, ohne die Anfrage abzubrechen. Entwürfe liegen nur im Arbeitsspeicher des Helfers und werden nach bestätigter Antwort, Abbruch oder Rücknahme gelöscht. Beim Beenden des Helfers gehen ungesendete Entwürfe verloren. Unbestätigte Ergebnisse werden niemals automatisch erneut gesendet.
 
@@ -70,7 +70,7 @@ Der Fisch dreht sich bei laufenden Aufgaben. Orange steht für Genehmigungen ode
 
 ## Installation
 
-**Empfohlen ist der Plugin-Manager von DSH Desktop.** Benötigt werden macOS 13 oder neuer, offizielles DSH Desktop und Apple Command Line Tools. Laufzeitkompatibilität und Helferstatus wurden mit `0.2.2-rc.1` geprüft. Desktop verwendet sein mitgeliefertes Node.js/pnpm. Ein separates Node.js 22+ ist nur für manuelle Builds und Entwicklung nötig. Grenzen für ältere macOS-Versionen, Intel und echte Mitteilungsklicks stehen unter [Kompatibilität](docs/compatibility.md).
+**Empfohlen ist der Plugin-Manager von DSH Desktop.** Benötigt werden macOS 13 oder neuer, offizielles DSH Desktop und Apple Command Line Tools. Laufzeitkompatibilität und Helferstatus wurden mit `0.3.0-rc.2` geprüft. Desktop verwendet sein mitgeliefertes Node.js/pnpm. Ein separates Node.js 22+ ist nur für manuelle Builds und Entwicklung nötig. Grenzen für ältere macOS-Versionen, Intel und echte Mitteilungsklicks stehen unter [Kompatibilität](docs/compatibility.md).
 
 `v0.5.0` installiert den Helfer automatisch; `v0.5.0-preview.1` benötigt die manuellen Schritte. Beachten Sie für die neuen Sprachen auch den Hinweis zum Quellcode oben.
 

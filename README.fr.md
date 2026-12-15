@@ -9,7 +9,7 @@ kind: "package-reference"
 
 Ajoutez à **DeepSeek Harness Desktop** des notifications macOS natives, des approbations, des formulaires de questions et un panneau de séances dans la barre des menus. Répondez à une demande depuis une notification ou retrouvez son espace de travail et sa séance dans Desktop.
 
-Le projet associe un plugin DSH et l'application auxiliaire **DSH Notify.app**, qui démarre et s'arrête avec Desktop. Aucun navigateur, DSH Bridge ou service de modèle supplémentaire n'est nécessaire. Ce plugin est communautaire ; la version stable actuelle est **v0.5.0**. Voir les [versions et téléchargements](https://github.com/realDGD/dsh-macos-notify/releases/tag/v0.5.0).
+Le projet associe un plugin DSH et l'application auxiliaire **DSH Notify.app**, qui démarre et s'arrête avec Desktop. Aucun navigateur, DSH Bridge ou service de modèle supplémentaire n'est nécessaire. Ce plugin est communautaire ; la version stable actuelle est **v0.5.1**. Voir les [versions et téléchargements](https://github.com/realDGD/dsh-macos-notify/releases/tag/v0.5.1).
 
 ## Fonctions
 
@@ -22,7 +22,7 @@ Le projet associe un plugin DSH et l'application auxiliaire **DSH Notify.app**, 
 | Contexte et code | Affiche localement les tableaux Markdown, les formules et le code ; coloration Shell/JSON et retour à la ligne des commandes et arguments. |
 | Langues | Suit DSH en chinois simplifié, anglais, japonais, espagnol, français, allemand, russe et portugais. Les noms, questions, choix, réponses et commandes restent dans leur langue d'origine. |
 
-Les six langues ajoutées sont disponibles dans le code source actuel et n'ont pas encore été publiées dans une version stable. Recompilez l'application auxiliaire de la même révision pour les utiliser. Voir les [sources terminologiques et la maintenance](docs/localization.md).
+Recompilez l'application auxiliaire de la même révision pour les utiliser. Voir les [sources terminologiques et la maintenance](docs/localization.md).
 
 DSH décide si une demande reste valide. La première réponse acceptée prévaut ; les demandes traitées, annulées ou expirées sont retirées et les anciens boutons ne répètent aucune action. Fermer une fenêtre de questions ou perdre brièvement la connexion conserve les brouillons. **Effacer les réponses** réinitialise les choix et le texte sans annuler la demande. Les brouillons restent en mémoire et sont effacés lorsque DSH confirme la réponse, l'annulation ou le retrait. Quitter l'application auxiliaire supprime les brouillons non envoyés. Un résultat non confirmé ne déclenche jamais de nouvel essai automatique.
 
@@ -70,7 +70,7 @@ Le poisson tourne pendant l'exécution. L'orange indique une approbation ou une 
 
 ## Installation
 
-**L'installation depuis le gestionnaire de plugins de DSH Desktop est recommandée.** Il faut macOS 13 ou ultérieur, DSH Desktop officiel et Apple Command Line Tools. La compatibilité d'exécution et l'état de l'application auxiliaire ont été vérifiés sur `0.2.2-rc.1`. Desktop utilise son Node.js/pnpm intégré ; Node.js 22+ séparément n'est nécessaire que pour une compilation manuelle ou le développement. Voir la [compatibilité](docs/compatibility.md) pour les limites concernant les anciens macOS, Intel et les clics réels.
+**L'installation depuis le gestionnaire de plugins de DSH Desktop est recommandée.** Il faut macOS 13 ou ultérieur, DSH Desktop officiel et Apple Command Line Tools. La compatibilité d'exécution et l'état de l'application auxiliaire ont été vérifiés sur `0.3.0-rc.2`. Desktop utilise son Node.js/pnpm intégré ; Node.js 22+ séparément n'est nécessaire que pour une compilation manuelle ou le développement. Voir la [compatibilité](docs/compatibility.md) pour les limites concernant les anciens macOS, Intel et les clics réels.
 
 `v0.5.0` installe automatiquement l'application auxiliaire. L'ancien `v0.5.0-preview.1` exige les étapes manuelles. Pour les nouvelles langues, consultez aussi la note sur le code source ci-dessus.
 

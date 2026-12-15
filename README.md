@@ -11,7 +11,7 @@ kind: "package-reference"
 
 项目由 DSH 插件和后台助手 **DSH Notify.app** 组成。助手跟随 Desktop 启停，无须浏览器、DSH Bridge 或额外模型服务。
 
-这是社区插件。当前稳定版本为 **v0.5.0**；版本和下载见 [Releases](https://github.com/realDGD/dsh-macos-notify/releases/tag/v0.5.0)。
+这是社区插件。当前稳定版本为 **v0.5.1**；版本和下载见 [Releases](https://github.com/realDGD/dsh-macos-notify/releases/tag/v0.5.1)。
 
 ## Summary
 
@@ -24,7 +24,7 @@ kind: "package-reference"
 | 上下文与代码 | 查看 Markdown 表格、公式与代码；Shell/JSON 高亮，命令和参数自动换行。 |
 | 跟随 DSH 语言 | 支持简体中文、英语、日语、西班牙语、法语、德语、俄语和葡萄牙语，跟随 DSH 语言设置；会话名、题干、选项、回答和命令保留原文。 |
 
-新增六种语言已加入当前源码，尚未发布到稳定版；使用时需要匹配此源码重新构建原生助手。术语来源与维护方法见[本地化说明](docs/localization.md)。
+术语来源与维护方法见[本地化说明](docs/localization.md)。
 
 DSH 决定请求是否有效。先被接受的回答生效；已回答、取消或过期的请求会撤回，旧按钮不会重复执行。关闭问答窗口或短暂断连会保留每题草稿；「清空回答」只清除选项和文字，不取消请求。草稿仅存于助手内存，DSH 确认已回答、取消或请求失效后清除；退出助手会丢弃未提交草稿。结果未确认时不会自动重试。
 
@@ -84,7 +84,7 @@ DSH 决定请求是否有效。先被接受的回答生效；已回答、取消�
 
 > **v0.5.0** 支持自动安装助手。旧版 `v0.5.0-preview.1` 仍需使用下方的「手动安装」。
 
-需要 **macOS 13 或更新版本**和官方 **DSH Desktop**，当前已核对 `0.2.2-rc.1` 的运行库与助手状态。通过 Desktop 安装会使用其内置 Node.js/pnpm；只有手动构建或开发才需要另行准备 Node.js 22+。具体测试、通知点击、旧系统与 Intel 的实机验证范围见 [兼容性说明](docs/compatibility.md)。
+需要 **macOS 13 或更新版本**和官方 **DSH Desktop**，当前已核对 `0.3.0-rc.2` 的运行库与助手状态。通过 Desktop 安装会使用其内置 Node.js/pnpm；只有手动构建或开发才需要另行准备 Node.js 22+。具体测试、通知点击、旧系统与 Intel 的实机验证范围见 [兼容性说明](docs/compatibility.md)。
 
 ### 推荐：通过 DSH Desktop 安装
 

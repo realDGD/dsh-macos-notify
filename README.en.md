@@ -11,7 +11,7 @@ Native macOS notifications, approvals, question forms and a session menu bar for
 
 The project combines a DSH plugin with the background **DSH Notify.app** helper. The helper starts and stops with Desktop. No browser, DSH Bridge or additional model service is required.
 
-This is a community plugin. The current stable version is **v0.5.0**. See [Releases](https://github.com/realDGD/dsh-macos-notify/releases/tag/v0.5.0) for versions and downloads.
+This is a community plugin. The current stable version is **v0.5.1**. See [Releases](https://github.com/realDGD/dsh-macos-notify/releases/tag/v0.5.1) for versions and downloads.
 
 ## Summary
 
@@ -24,7 +24,7 @@ This is a community plugin. The current stable version is **v0.5.0**. See [Relea
 | Context and code | Renders Markdown tables, formulas and code; Shell/JSON highlighting and soft-wrapped commands and arguments improve readability. |
 | DSH language support | Follows DSH in Simplified Chinese, English, Japanese, Spanish, French, German, Russian and Portuguese. Session names, questions, choices, answers and commands stay in their original language. |
 
-The six added languages are available in the current source and have not yet shipped in a stable release. Rebuild the matching native helper to use them. See [localization](docs/localization.md) for terminology sources and maintenance.
+Rebuild the matching native helper to use them. See [localization](docs/localization.md) for terminology sources and maintenance.
 
 DSH decides whether a request is still valid. The first accepted response wins; answered, canceled or expired requests are withdrawn, and stale buttons cannot repeat an action. Closing a question window or briefly disconnecting keeps each question’s draft. **Clear answers** resets all choices and text without canceling the request. Drafts stay in helper memory and are cleared when DSH confirms that the request was answered, canceled or withdrawn; quitting the helper discards unsent drafts. An unconfirmed result is never retried automatically.
 
@@ -84,7 +84,7 @@ See [image sources and scope](docs/images/README.md). Demo requests do not execu
 
 > **v0.5.0** supports automatic helper installation. The older `v0.5.0-preview.1` still needs the manual steps below.
 
-You need **macOS 13 or later** and official **DSH Desktop**. Runtime compatibility and helper status have been checked on `0.2.2-rc.1`. Desktop installation uses its bundled Node.js/pnpm; a separate Node.js 22+ installation is needed only for manual builds or development. See [compatibility](docs/compatibility.md) for the exact test scope, notification-click acceptance, and older macOS and Intel verification limits.
+You need **macOS 13 or later** and official **DSH Desktop**. Runtime compatibility and helper status have been checked on `0.3.0-rc.2`. Desktop installation uses its bundled Node.js/pnpm; a separate Node.js 22+ installation is needed only for manual builds or development. See [compatibility](docs/compatibility.md) for the exact test scope, notification-click acceptance, and older macOS and Intel verification limits.
 
 ### Recommended: install from DSH Desktop
 

@@ -82,6 +82,50 @@ test('lease_cleanup: cancellation and surface failure release and prevent delaye
  const source=createMenuSource(f.ctx);const rows=await source.discover(controller.signal)
  assert.deepEqual(rows,[]);assert.equal(f.metrics.disposals,1);source.dispose();assert.deepEqual(source.liveFacts(),[])
 })
+test('live todos prefer getProjections and never retry a failed provider via snapshot', t => {
+  const live = session('current', [])
+  const f = fixture([live])
+  const source = createMenuSource(f.ctx)
+  t.after(() => source.dispose())
+  const provider = f.services.sessionProjections
+  provider.snapshot = () => assert.fail('unexpected legacy read')
+  provider.getProjections = function (subject, keys) {
+    assert.equal(this, provider)
+    assert.equal(subject, live)
+    assert.deepEqual(keys, ['todos'])
+    return { values: { todos: [{ status: 'completed' }] } }
+  }
+  assert.deepEqual(source.liveFacts()[0].todos, [{ status: 'completed' }])
+  source.invalidate(live.id)
+  provider.getProjections = () => { throw new Error('provider failed') }
+  assert.throws(() => source.liveFacts(), /provider failed/)
+})
+
+test('cancellation during surface loading releases the observation without caching it', async t => {
+  const f = fixture([], [session('cold', [])])
+  f.services.sessionPersistence = { identity: Symbol(), stat: async () => ({ revision: 'v1' }) }
+  const controller = new AbortController()
+  const observe = f.query.observeSession
+  f.query.observeSession = async (...args) => {
+    const lease = await observe(...args)
+    const cursor = lease.cursor
+    // Queue cancellation after the observation check, before the loader resumes.
+    Object.defineProperty(lease, 'cursor', { get() {
+      queueMicrotask(() => controller.abort())
+      return cursor
+    } })
+    return lease
+  }
+  const source = createMenuSource(f.ctx)
+  t.after(() => source.dispose())
+  assert.deepEqual(await source.discover(controller.signal), [])
+  assert.equal(f.metrics.disposals, 1)
+  f.query.observeSession = observe
+  assert.equal((await source.discover()).length, 1)
+  assert.equal(f.metrics.observations, 2)
+  assert.equal(f.metrics.disposals, 2)
+})
+
 test('delayed cold observation cannot overwrite newer attached live turn',async()=>{
  const old=session('session-1',[event(0,'turn/start',{turn:1}),event(1,'turn/end',{turn:1,reason:{kind:'completed'}})])
  const f=fixture([], [old]),original=f.query.observeSession;let release

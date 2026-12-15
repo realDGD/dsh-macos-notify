@@ -9,7 +9,7 @@ kind: "package-reference"
 
 Adiciona ao **DeepSeek Harness Desktop** notificações nativas do macOS, aprovações, formulários de perguntas e um painel de sessões na barra de menus. Responda a uma solicitação pela notificação ou volte ao espaço de trabalho e à sessão correspondentes.
 
-O projeto combina um plug-in do DSH e o auxiliar **DSH Notify.app**, iniciado e encerrado junto com o Desktop. Não é necessário navegador, DSH Bridge ou serviço de modelo adicional. Este é um plug-in da comunidade; a versão estável atual é **v0.5.0**. Veja as [versões e os downloads](https://github.com/realDGD/dsh-macos-notify/releases/tag/v0.5.0).
+O projeto combina um plug-in do DSH e o auxiliar **DSH Notify.app**, iniciado e encerrado junto com o Desktop. Não é necessário navegador, DSH Bridge ou serviço de modelo adicional. Este é um plug-in da comunidade; a versão estável atual é **v0.5.1**. Veja as [versões e os downloads](https://github.com/realDGD/dsh-macos-notify/releases/tag/v0.5.1).
 
 ## Recursos
 
@@ -22,7 +22,7 @@ O projeto combina um plug-in do DSH e o auxiliar **DSH Notify.app**, iniciado e 
 | Contexto e código | Renderiza localmente tabelas Markdown, fórmulas e código, com destaque Shell/JSON e quebra de linha em comandos e argumentos. |
 | Idiomas | Segue o DSH em chinês simplificado, inglês, japonês, espanhol, francês, alemão, russo e português. Nomes, perguntas, opções, respostas e comandos mantêm o idioma original. |
 
-Os seis idiomas adicionados estão disponíveis no código-fonte atual e ainda não foram publicados em uma versão estável. Recompile o auxiliar nativo da mesma revisão para usá-los. Veja as [fontes de terminologia e a manutenção](docs/localization.md).
+Recompile o auxiliar nativo da mesma revisão para usá-los. Veja as [fontes de terminologia e a manutenção](docs/localization.md).
 
 O DSH decide se uma solicitação continua válida. A primeira resposta aceita prevalece; solicitações respondidas, canceladas ou expiradas são retiradas e os botões antigos não repetem ações. Fechar uma janela de perguntas ou perder a conexão brevemente mantém os rascunhos. **Limpar respostas** apaga seleções e texto sem cancelar a solicitação. Os rascunhos ficam apenas na memória do auxiliar e são apagados após a confirmação de resposta, cancelamento ou retirada pelo DSH. Encerrar o auxiliar descarta rascunhos não enviados. Um resultado sem confirmação nunca é repetido automaticamente.
 
@@ -70,7 +70,7 @@ O peixe gira durante as tarefas. Laranja indica aprovação ou pergunta; vermelh
 
 ## Instalação
 
-**Recomenda-se o gerenciador de plug-ins do DSH Desktop.** É necessário macOS 13 ou posterior, DSH Desktop oficial e Apple Command Line Tools. A compatibilidade de execução e o status do auxiliar foram verificados em `0.2.2-rc.1`. O Desktop usa seu Node.js/pnpm incluído; Node.js 22+ separado só é necessário para compilação manual ou desenvolvimento. Veja os limites de macOS antigos, Intel e cliques reais em [compatibilidade](docs/compatibility.md).
+**Recomenda-se o gerenciador de plug-ins do DSH Desktop.** É necessário macOS 13 ou posterior, DSH Desktop oficial e Apple Command Line Tools. A compatibilidade de execução e o status do auxiliar foram verificados em `0.3.0-rc.2`. O Desktop usa seu Node.js/pnpm incluído; Node.js 22+ separado só é necessário para compilação manual ou desenvolvimento. Veja os limites de macOS antigos, Intel e cliques reais em [compatibilidade](docs/compatibility.md).
 
 `v0.5.0` instala o auxiliar automaticamente; o antigo `v0.5.0-preview.1` exige o procedimento manual. Para os novos idiomas, considere também a observação sobre o código-fonte acima.
 

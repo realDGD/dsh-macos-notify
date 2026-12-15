@@ -2,7 +2,7 @@
 
 ## 当前发布状态
 
-当前稳定版本为 **`v0.5.0`（原生助手 Build 31）**，包含自动编译安装助手、中英界面与完整问答草稿生命周期。旧 `v0.5.0-preview.1` 的资产和 tag 保持不变。代码可通过 `main`、稳定 tag 或固定提交安装。功能变化见 [CHANGELOG](../CHANGELOG.md)，验证范围见 [compatibility](compatibility.md)。
+当前稳定版本为 **`v0.5.1`（原生助手 Build 32）**，包含自动编译安装助手、八种界面语言与完整问答草稿生命周期。旧 `v0.5.0-preview.1` 的资产和 tag 保持不变。代码可通过 `main`、稳定 tag 或固定提交安装。功能变化见 [CHANGELOG](../CHANGELOG.md)，验证范围见 [compatibility](compatibility.md)。
 
 用户已确认生产 Desktop 菜单展开/收起、最近会话正确跳转，以及 Build 31 问答关闭重开保留草稿、清空回答不取消请求、在 DSH 内回答或取消后撤回旧入口。原生回归另覆盖多题选项和文字、断连重入、确认结果及未知结果后的失效清理。旧系统与 Intel 的真实设备验收不在当前本机证据范围内。
 

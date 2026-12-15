@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.5.1 — 2026-12-15
+
+- Prefer the current session projection API with support for older hosts. Discard cancelled history reads before folding or caching them.
+- Add a Homebrew source formula for DSH Desktop.
 
 ### Languages
 
@@ -14,6 +17,7 @@
 
 ### Compatibility
 
+- Support DSH Desktop `0.3.0-rc.2`. `foldSurface` moved from `@deepseek-ai/dsh-session` to `@deepseek-ai/dsh-session-store`; the menu source now uses the old export when available and dynamically falls back to the new package, preserving 0.2.x compatibility. The host gate now declares `engines.dsh: >=0.2.0-rc.2 <0.4.0-0`, with session/format-catalog peers widened to the same range and an optional session-store peer. Development and SDK regressions run against the exact `0.3.0-rc.2` packages.
 - Widen the `@deepseek-ai/dsh-session` and `@deepseek-ai/dsh-session-format-catalog` peers from the exact `0.2.0-rc.2` pin to `>=0.2.0-rc.2 <0.3.0-0`, so the DSH 0.2.1-rc.1 plugin compatibility gate keeps loading the bundle (the old pin made the Host skip it entirely) while still blocking `0.3.0` prereleases. Verified with the plugin's Node regressions against the installed 0.2.1-rc.1 runtime packages (113/113) and by the live Desktop resuming the session-menu snapshot.
 
 ### Distribution

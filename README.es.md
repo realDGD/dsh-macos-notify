@@ -9,7 +9,7 @@ kind: "package-reference"
 
 Añade notificaciones nativas de macOS, aprobaciones, formularios de preguntas y un panel de sesiones en la barra de menús a **DeepSeek Harness Desktop**. Responde desde una notificación o vuelve al espacio de trabajo y a la sesión correspondientes.
 
-El proyecto combina un complemento de DSH y el asistente **DSH Notify.app**, que se inicia y se cierra con Desktop. No requiere navegador, DSH Bridge ni servicios de modelos adicionales. Es un complemento de la comunidad; la versión estable actual es **v0.5.0**. Consulta las [versiones y descargas](https://github.com/realDGD/dsh-macos-notify/releases/tag/v0.5.0).
+El proyecto combina un complemento de DSH y el asistente **DSH Notify.app**, que se inicia y se cierra con Desktop. No requiere navegador, DSH Bridge ni servicios de modelos adicionales. Es un complemento de la comunidad; la versión estable actual es **v0.5.1**. Consulta las [versiones y descargas](https://github.com/realDGD/dsh-macos-notify/releases/tag/v0.5.1).
 
 ## Funciones
 
@@ -22,7 +22,7 @@ El proyecto combina un complemento de DSH y el asistente **DSH Notify.app**, que
 | Contexto y código | Representa tablas Markdown, fórmulas y código localmente, con resaltado Shell/JSON y ajuste de líneas en comandos y argumentos. |
 | Idiomas | Sigue el idioma de DSH: chino simplificado, inglés, japonés, español, francés, alemán, ruso y portugués. Los nombres, preguntas, opciones, respuestas y comandos conservan su idioma original. |
 
-Los seis idiomas añadidos están disponibles en el código fuente actual y todavía no se han publicado en una versión estable. Para usarlos, recompila el asistente nativo de la misma revisión. Consulta las [fuentes terminológicas y el mantenimiento](docs/localization.md).
+Para usarlos, recompila el asistente nativo de la misma revisión. Consulta las [fuentes terminológicas y el mantenimiento](docs/localization.md).
 
 DSH determina si una solicitud sigue siendo válida. La primera respuesta aceptada prevalece; las solicitudes respondidas, canceladas o caducadas se retiran y los botones antiguos no repiten acciones. Cerrar una ventana de preguntas o desconectarse brevemente conserva los borradores. **Borrar respuestas** limpia las opciones y el texto sin cancelar la solicitud. Los borradores solo viven en la memoria del asistente; se eliminan cuando DSH confirma la respuesta, cancelación o retirada. Salir del asistente descarta los borradores sin enviar. Un resultado sin confirmar nunca se reintenta automáticamente.
 
@@ -70,7 +70,7 @@ El pez gira mientras se ejecutan tareas. Naranja indica aprobaciones o preguntas
 
 ## Instalación
 
-**Se recomienda instalar desde el administrador de complementos de DSH Desktop.** Necesitas macOS 13 o posterior, DSH Desktop oficial y Apple Command Line Tools. La compatibilidad de ejecución y el estado del asistente se han comprobado en `0.2.2-rc.1`. Desktop utiliza su Node.js/pnpm incluido; Node.js 22+ por separado solo es necesario para compilaciones manuales o desarrollo. Consulta los límites de versiones antiguas de macOS, Intel y clics reales en [compatibilidad](docs/compatibility.md).
+**Se recomienda instalar desde el administrador de complementos de DSH Desktop.** Necesitas macOS 13 o posterior, DSH Desktop oficial y Apple Command Line Tools. La compatibilidad de ejecución y el estado del asistente se han comprobado en `0.3.0-rc.2`. Desktop utiliza su Node.js/pnpm incluido; Node.js 22+ por separado solo es necesario para compilaciones manuales o desarrollo. Consulta los límites de versiones antiguas de macOS, Intel y clics reales en [compatibilidad](docs/compatibility.md).
 
 `v0.5.0` instala el asistente automáticamente; `v0.5.0-preview.1` requiere el procedimiento manual. Para los nuevos idiomas, ten en cuenta la nota sobre el código fuente anterior.
 
